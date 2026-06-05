@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "magic": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@21st-dev/magic@latest"
+      ],
+      "env": {
+        "API_KEY": "d27efdacd312bbad1a2ca2d5615df6774e2b83b65fc3a1a4bd6be4a15bc3c444"
+      }
+    }
+  }
+}
