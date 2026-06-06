@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Denair HVAC | Commercial HVAC NYC – LL97 Compliance & Emergency Service</title>
+  <meta name="description" content="NYC's trusted commercial HVAC contractor. 24/7 emergency service, LL97 compliance, rooftop units, chillers, BAS integration. Serving all 5 boroughs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Skip link ── */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #0057b8;
+      color: #fff;
+      padding: 8px 16px;
+      z-index: 9999;
+      font-size: 0.9rem;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ── Design tokens ── */
+    :root {
+      --blue: #0057b8;
+      --blue-light: #1a6fd4;
+      --navy: #0a1628;
+      --navy-mid: #0d1f3c;
+      --teal: #00b4d8;
+      --teal-dark: #0096c7;
+      --red-accent: #e63946;
+      --gold: #f4a261;
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.12);
+      --shadow-md: 0 4px 16px rgba(0,0,0,.18);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,.28);
+      --transition: 0.25s ease;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img, video { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse-ring {
+      0%   { transform: scale(1); opacity: 1; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes dot-blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+    @keyframes scanline {
+      0%   { background-position: 0 0; }
+      100% { background-position: 0 100px; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes tealGlow {
+      0%, 100% { text-shadow: 0 0 10px rgba(0,180,216,.6); }
+      50%       { text-shadow: 0 0 30px rgba(0,180,216,1), 0 0 60px rgba(0,180,216,.4); }
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06); }
+    }
+    @keyframes dnr-scroll-logos {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal, .reveal-left, .reveal-right {
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal           { transform: translateY(24px); }
+    .reveal-left      { transform: translateX(-32px); }
+    .reveal-right     { transform: translateX(32px); }
+    .reveal.visible,
+    .reveal-left.visible,
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ── Utilities ── */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--white);
+    }
+    .section-title span { color: var(--teal); }
+    .section-subtitle {
+      color: var(--gray-400);
+      font-size: 1rem;
+      max-width: 620px;
+      line-height: 1.65;
+      margin-top: 10px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,180,216,.35);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: var(--teal);
+      background: rgba(0,180,216,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* ════════════════════════════════════════
+       NAV
+    ════════════════════════════════════════ */
+    .dnr-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 64px;
+      background: rgba(10,22,40,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+    .dnr-nav-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .dnr-nav-logo span { color: var(--teal); }
+    .dnr-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .dnr-nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gray-400);
+      transition: color var(--transition);
+    }
+    .dnr-nav-links a:hover { color: var(--white); }
+    .dnr-nav-cta {
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 20px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+    .dnr-nav-cta:hover { background: var(--teal-dark); }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    .dnr-hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 64px;
+    }
+    .dnr-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .dnr-hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      animation: heroZoom 14s ease-in-out infinite alternate;
+    }
+    .dnr-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10,22,40,0.90) 45%, rgba(0,180,216,0.12) 100%);
+    }
+    .dnr-hero-scanline {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        rgba(0,0,0,0.04) 3px,
+        rgba(0,0,0,0.04) 4px
+      );
+      animation: scanline 6s linear infinite;
+    }
+
+    .dnr-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 32px 80px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    .dnr-hero-left {
+      flex: 1;
+      min-width: 0;
+    }
+    .dnr-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(230,57,70,0.15);
+      border: 1px solid rgba(230,57,70,0.4);
+      border-radius: 100px;
+      padding: 6px 14px 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ff6b6b;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      animation: fadeIn 0.6s ease both;
+    }
+    .dnr-live-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--red-accent);
+      border-radius: 50%;
+      position: relative;
+      animation: dot-blink 1.4s ease-in-out infinite;
+    }
+    .dnr-live-dot::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--red-accent);
+      animation: pulse-ring 1.4s ease-out infinite;
+    }
+
+    .dnr-hero-headline {
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+      animation: fadeUp 0.7s 0.15s ease both;
+    }
+    .dnr-hero-headline .hl-teal {
+      color: var(--teal);
+      animation: tealGlow 3s ease-in-out infinite;
+    }
+    .dnr-hero-headline .hl-block {
+      display: block;
+    }
+    .dnr-hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 520px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+      animation: fadeUp 0.7s 0.25s ease both;
+    }
+    .dnr-hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.35s ease both;
+      margin-bottom: 36px;
+    }
+    .dnr-hero-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      animation: fadeUp 0.7s 0.45s ease both;
+    }
+    .dnr-strip-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 12px;
+      background: rgba(10,22,40,0.6);
+      gap: 4px;
+      transition: background var(--transition);
+    }
+    .dnr-strip-item:hover { background: rgba(0,180,216,0.08); }
+    .dnr-strip-num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--teal);
+      font-family: var(--font-mono);
+      line-height: 1;
+    }
+    .dnr-strip-label {
+      font-size: 0.72rem;
+      color: var(--gray-400);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* Hero card */
+    .dnr-hero-card {
+      flex-shrink: 0;
+      width: 300px;
+      background: rgba(13,31,60,0.9);
+      border: 1px solid rgba(0,180,216,0.25);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 8px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,180,216,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: slideInRight 0.7s 0.3s ease both, float 5s 1s ease-in-out infinite;
+    }
+    .dnr-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .dnr-card-phone-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .dnr-card-avail {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .dnr-card-avail-dot {
+      width: 7px; height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: dot-blink 2s ease-in-out infinite;
+    }
+    .btn-card-request {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--teal);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-card-request:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+    }
+    .dnr-card-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+    .dnr-card-trust-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dnr-card-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .dnr-card-trust-icon {
+      width: 28px; height: 28px;
+      background: rgba(0,180,216,0.12);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    /* ════════════════════════════════════════
+       EMERGENCY BAR
+    ════════════════════════════════════════ */
+    .dnr-emergency-bar {
+      background: linear-gradient(90deg, #7f0000 0%, var(--red-accent) 50%, #7f0000 100%);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .dnr-emg-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dnr-emg-icon {
+      font-size: 1.4rem;
+      animation: float 2s ease-in-out infinite;
+    }
+    .dnr-emg-text strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .dnr-emg-text span {
+      font-size: 0.82rem;
+      opacity: 0.85;
+    }
+    .dnr-emg-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dnr-emg-phone {
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+    .dnr-emg-cta {
+      background: var(--white);
+      color: var(--red-accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 20px;
+      border-radius: var(--radius-sm);
+      transition: opacity var(--transition);
+    }
+    .dnr-emg-cta:hover { opacity: 0.9; }
+
+    /* ════════════════════════════════════════
+       SERVICES
+    ════════════════════════════════════════ */
+    .dnr-services {
+      background: var(--navy-mid);
+      padding: 80px 32px;
+    }
+    .dnr-services-head {
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+    .dnr-services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .dnr-service-card {
+      background: rgba(10,22,40,0.7);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .dnr-service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .dnr-service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,180,216,0.3);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .dnr-service-card:hover::before { opacity: 1; }
+    .dnr-service-icon {
+      width: 48px; height: 48px;
+      background: rgba(0,180,216,0.12);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+    .dnr-service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .dnr-service-card p {
+      font-size: 0.875rem;
+      color: var(--gray-400);
+      line-height: 1.65;
+    }
+    .dnr-service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .dnr-tag {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      background: rgba(0,180,216,0.1);
+      color: var(--teal);
+      border: 1px solid rgba(0,180,216,0.2);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    /* ════════════════════════════════════════
+       WHY DENAIR
+    ════════════════════════════════════════ */
+    .dnr-why {
+      background: var(--navy);
+      padding: 80px 32px;
+    }
+    .dnr-why-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .dnr-why-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .dnr-why-stat {
+      background: rgba(0,180,216,0.06);
+      border: 1px solid rgba(0,180,216,0.15);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+    }
+    .dnr-why-stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--teal);
+      font-family: var(--font-mono);
+      line-height: 1;
+    }
+    .dnr-why-stat-label {
+      font-size: 0.82rem;
+      color: var(--gray-400);
+      margin-top: 6px;
+    }
+    .dnr-why-features {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .dnr-why-feature {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .dnr-why-feature-icon {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      background: rgba(0,180,216,0.1);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .dnr-why-feature-body h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .dnr-why-feature-body p {
+      font-size: 0.875rem;
+      color: var(--gray-400);
+      line-height: 1.6;
+    }
+
+    /* ════════════════════════════════════════
+       CASE STUDIES
+    ════════════════════════════════════════ */
+    .dnr-cases {
+      background: var(--navy-mid);
+      padding: 80px 32px;
+    }
+    .dnr-cases-head {
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+    .dnr-cases-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .dnr-case-card {
+      background: rgba(10,22,40,0.8);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .dnr-case-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+    .dnr-case-img {
+      height: 180px;
+      overflow: hidden;
+      background: var(--gray-800);
+      position: relative;
+    }
+    .dnr-case-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .dnr-case-card:hover .dnr-case-img img { transform: scale(1.05); }
+    .dnr-case-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--teal);
+      color: var(--navy);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .dnr-case-body { padding: 24px; }
+    .dnr-case-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .dnr-case-body p {
+      font-size: 0.875rem;
+      color: var(--gray-400);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .dnr-case-metrics {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .dnr-case-metric {
+      font-size: 0.8rem;
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+    .dnr-case-metric::before {
+      content: '↗ ';
+      color: #22c55e;
+    }
+
+    /* ════════════════════════════════════════
+       CERTIFICATIONS
+    ════════════════════════════════════════ */
+    .dnr-certs {
+      background: var(--navy);
+      padding: 72px 32px;
+    }
+    .dnr-certs-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .dnr-certs-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .dnr-certs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .dnr-cert-card {
+      background: rgba(13,31,60,0.7);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-md);
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .dnr-cert-card:hover {
+      border-color: rgba(0,180,216,0.3);
+      transform: translateY(-3px);
+    }
+    .dnr-cert-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+    .dnr-cert-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .dnr-cert-card p {
+      font-size: 0.8rem;
+      color: var(--gray-400);
+      line-height: 1.55;
+    }
+
+    /* ════════════════════════════════════════
+       LL97 COMPLIANCE
+    ════════════════════════════════════════ */
+    .dnr-ll97 {
+      background: linear-gradient(135deg, rgba(0,87,184,0.12) 0%, rgba(0,180,216,0.06) 100%);
+      border-top: 1px solid rgba(0,180,216,0.15);
+      border-bottom: 1px solid rgba(0,180,216,0.15);
+      padding: 80px 32px;
+    }
+    .dnr-ll97-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .dnr-ll97-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,180,216,0.1);
+      border: 1px solid rgba(0,180,216,0.3);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+    .dnr-ll97-points {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .dnr-ll97-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .dnr-ll97-point-icon {
+      color: var(--teal);
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .dnr-ll97-visual {
+      background: rgba(13,31,60,0.8);
+      border: 1px solid rgba(0,180,216,0.2);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .dnr-ll97-meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+    .dnr-ll97-meter-label span:first-child { color: var(--gray-400); }
+    .dnr-ll97-meter-label span:last-child { color: var(--teal); font-weight: 700; }
+    .dnr-ll97-meter {
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .dnr-ll97-meter-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--teal-dark), var(--teal));
+      transition: width 1.2s ease;
+    }
+
+    /* ════════════════════════════════════════
+       BOROUGHS
+    ════════════════════════════════════════ */
+    .dnr-boroughs {
+      background: var(--navy-mid);
+      padding: 72px 32px;
+    }
+    .dnr-boroughs-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .dnr-boroughs-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .dnr-boroughs-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .dnr-borough-card {
+      background: rgba(10,22,40,0.7);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      text-align: center;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .dnr-borough-card:hover {
+      border-color: rgba(0,180,216,0.3);
+      transform: translateY(-3px);
+    }
+    .dnr-borough-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .dnr-borough-card h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .dnr-borough-card p {
+      font-size: 0.75rem;
+      color: var(--gray-400);
+    }
+
+    /* ════════════════════════════════════════
+       WHO WE SERVE
+    ════════════════════════════════════════ */
+    .dnr-serve {
+      background: var(--navy);
+      padding: 80px 32px;
+    }
+    .dnr-serve-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .dnr-serve-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      min-height: 360px;
+      background: var(--navy-mid);
+    }
+    .dnr-serve-image video,
+    .dnr-serve-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+    .dnr-serve-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .dnr-serve-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0,180,216,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .dnr-serve-item:hover {
+      border-color: rgba(0,180,216,0.25);
+      background: rgba(0,180,216,0.08);
+    }
+    .dnr-serve-item-icon { font-size: 1.2rem; }
+
+    /* ════════════════════════════════════════
+       LOGOS / CLIENTS
+    ════════════════════════════════════════ */
+    .dnr-logos {
+      background: rgba(10,22,40,0.9);
+      padding: 48px 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .dnr-logos-label {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .dnr-logos-track-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+    .dnr-logos-track-wrap::before,
+    .dnr-logos-track-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 80px;
+      z-index: 2;
+    }
+    .dnr-logos-track-wrap::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(10,22,40,0.9), transparent);
+    }
+    .dnr-logos-track-wrap::after {
+      right: 0;
+      background: linear-gradient(90deg, transparent, rgba(10,22,40,0.9));
+    }
+    .dnr-logos-track {
+      display: flex;
+      gap: 48px;
+      width: max-content;
+      animation: dnr-scroll-logos 30s linear infinite;
+    }
+    .dnr-logos-track:hover { animation-play-state: paused; }
+    .dnr-logo-item {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 140px;
+      height: 60px;
+      opacity: 0.5;
+      filter: grayscale(1);
+      transition: opacity var(--transition), filter var(--transition);
+    }
+    .dnr-logo-item:hover { opacity: 1; filter: grayscale(0); }
+    .dnr-logo-item img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ════════════════════════════════════════
+       CONTACT
+    ════════════════════════════════════════ */
+    .dnr-contact {
+      background: var(--navy-mid);
+      padding: 80px 32px;
+    }
+    .dnr-contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .dnr-contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .dnr-contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .dnr-contact-detail-icon {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      background: rgba(0,180,216,0.1);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .dnr-contact-detail-body strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gray-400);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: var(--font-mono);
+    }
+    .dnr-contact-detail-body span {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .dnr-contact-form-wrap {
+      background: rgba(10,22,40,0.7);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .dnr-contact-form-wrap h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    /* ════════════════════════════════════════
+       REVIEWS
+    ════════════════════════════════════════ */
+    .dnr-reviews {
+      background: var(--navy);
+      padding: 80px 32px;
+    }
+    .dnr-reviews-head {
+      max-width: 1200px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    .dnr-reviews-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .dnr-review-card {
+      background: rgba(13,31,60,0.7);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .dnr-review-card:hover {
+      border-color: rgba(0,180,216,0.2);
+      transform: translateY(-3px);
+    }
+    .dnr-review-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; }
+    .dnr-review-text {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .dnr-review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 14px;
+    }
+    .dnr-review-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(0,180,216,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--teal);
+    }
+    .dnr-review-author-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .dnr-review-author-title {
+      font-size: 0.75rem;
+      color: var(--gray-400);
+    }
+
+    /* ════════════════════════════════════════
+       FAQ
+    ════════════════════════════════════════ */
+    .dnr-faq {
+      background: var(--navy-mid);
+      padding: 80px 32px;
+    }
+    .dnr-faq-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .dnr-faq-head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .dnr-faq-item {
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 12px;
+      transition: border-color var(--transition);
+    }
+    .dnr-faq-item:hover { border-color: rgba(0,180,216,0.2); }
+    .dnr-faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: rgba(10,22,40,0.5);
+      transition: background var(--transition);
+      border: none;
+      width: 100%;
+      text-align: left;
+      color: var(--white);
+    }
+    .dnr-faq-q:hover { background: rgba(0,180,216,0.05); }
+    .dnr-faq-q[aria-expanded="true"] { color: var(--teal); }
+    .dnr-faq-icon {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      font-size: 1rem;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .dnr-faq-q[aria-expanded="true"] .dnr-faq-icon {
+      transform: rotate(45deg);
+      background: rgba(0,180,216,0.15);
+    }
+    .dnr-faq-a {
+      display: none;
+      padding: 0 24px 20px;
+      font-size: 0.9rem;
+      color: var(--gray-400);
+      line-height: 1.7;
+      background: rgba(10,22,40,0.3);
+    }
+    .dnr-faq-a.open { display: block; }
+
+    /* ════════════════════════════════════════
+       BOTTOM CTA
+    ════════════════════════════════════════ */
+    .dnr-bottom-cta {
+      background: linear-gradient(135deg, var(--navy-mid) 0%, rgba(0,87,184,0.15) 100%);
+      border-top: 1px solid rgba(0,180,216,0.15);
+      padding: 80px 32px;
+      text-align: center;
+    }
+    .dnr-bottom-cta-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .dnr-bottom-cta h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .dnr-bottom-cta h2 span { color: var(--teal); }
+    .dnr-bottom-cta p {
+      color: var(--gray-400);
+      font-size: 1rem;
+      margin-bottom: 36px;
+      line-height: 1.65;
+    }
+    .dnr-bottom-cta-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    .dnr-footer {
+      background: rgba(5,12,24,0.98);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .dnr-footer-copy {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+    }
+    .dnr-footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+    .dnr-footer-links a {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+      transition: color var(--transition);
+    }
+    .dnr-footer-links a:hover { color: var(--teal); }
+
+    /* ════════════════════════════════════════
+       MOBILE STICKY CTA
+    ════════════════════════════════════════ */
+    .dnr-mobile-sticky {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .dnr-mobile-sticky {
+        display: flex;
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        z-index: 950;
+        background: var(--red-accent);
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 20px;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--white);
+        box-shadow: 0 -4px 24px rgba(230,57,70,0.4);
+        text-decoration: none;
+      }
+      .dnr-mobile-sticky:active { opacity: 0.92; }
+    }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════ */
+    @media (max-width: 1100px) {
+      .dnr-services-grid { grid-template-columns: repeat(2, 1fr); }
+      .dnr-cases-grid    { grid-template-columns: repeat(2, 1fr); }
+      .dnr-certs-grid    { grid-template-columns: repeat(2, 1fr); }
+      .dnr-boroughs-grid { grid-template-columns: repeat(3, 1fr); }
+      .dnr-hero-card     { width: 260px; }
+    }
+
+    @media (max-width: 900px) {
+      .dnr-why-inner      { grid-template-columns: 1fr; gap: 40px; }
+      .dnr-ll97-inner     { grid-template-columns: 1fr; gap: 40px; }
+      .dnr-serve-inner    { grid-template-columns: 1fr; gap: 40px; }
+      .dnr-contact-inner  { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .dnr-nav { padding: 0 20px; }
+      .dnr-nav-links { display: none; }
+      .dnr-hero-inner {
+        flex-direction: column;
+        padding: 48px 20px 100px;
+        gap: 32px;
+      }
+      .dnr-hero-card { width: 100%; animation: fadeUp 0.7s 0.3s ease both; }
+      .dnr-hero-strip { grid-template-columns: repeat(2, 1fr); }
+      .dnr-services { padding: 56px 20px; }
+      .dnr-services-grid { grid-template-columns: 1fr; }
+      .dnr-cases-grid    { grid-template-columns: 1fr; }
+      .dnr-certs-grid    { grid-template-columns: repeat(2, 1fr); }
+      .dnr-boroughs-grid { grid-template-columns: repeat(2, 1fr); }
+      .dnr-reviews-grid  { grid-template-columns: 1fr; }
+      .dnr-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+      body { padding-bottom: 60px; }
+    }
+
+    @media (max-width: 480px) {
+      .dnr-certs-grid    { grid-template-columns: 1fr; }
+      .dnr-boroughs-grid { grid-template-columns: repeat(2, 1fr); }
+      .dnr-hero-strip    { grid-template-columns: repeat(2, 1fr); }
+      .dnr-hero-actions  { flex-direction: column; }
+      .dnr-bottom-cta-actions { flex-direction: column; align-items: center; }
+      .dnr-emg-right     { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Skip to content -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ── Nav ── -->
+<nav class="dnr-nav" role="navigation" aria-label="Main navigation">
+  <div class="dnr-nav-logo">DENAIR<span>HVAC</span></div>
+  <ul class="dnr-nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+    <li><a href="#ll97">LL97</a></li>
+    <li><a href="#boroughs">Boroughs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+12125550100" class="dnr-nav-cta">☎ Call Now</a>
+</nav>
+
+<!-- ── Hero ── -->
+<main id="main-content">
+<section class="dnr-hero" aria-label="Hero">
+  <div class="dnr-hero-bg" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80&auto=format&fit=crop" alt="" loading="eager" />
+  </div>
+  <div class="dnr-hero-scanline" aria-hidden="true"></div>
+
+  <div class="dnr-hero-inner">
+    <div class="dnr-hero-left">
+      <div class="dnr-live-badge" aria-label="24/7 live emergency dispatch">
+        <span class="dnr-live-dot" aria-hidden="true"></span>
+        LIVE — 24/7 Emergency Dispatch
+      </div>
+
+      <h1 class="dnr-hero-headline">
+        <span class="hl-block">NYC's Premier</span>
+        <span class="hl-teal hl-block">Commercial HVAC</span>
+        <span class="hl-block">Contractor</span>
+      </h1>
+
+      <p class="dnr-hero-sub">
+        Rooftop units, chillers, BAS integration &amp; LL97 compliance — built for NYC's most demanding buildings. Emergency response in under 4 hours.
+      </p>
+
+      <div class="dnr-hero-actions">
+        <a href="#contact" class="btn-primary">⚡ Get Emergency Service</a>
+        <a href="#services" class="btn-secondary">View Services →</a>
+      </div>
+
+      <div class="dnr-hero-strip" role="list" aria-label="Key statistics">
+        <div class="dnr-strip-item" role="listitem">
+          <span class="dnr-strip-num dnr-count" data-target="500" data-suffix="+">500+</span>
+          <span class="dnr-strip-label">Buildings Served</span>
+        </div>
+        <div class="dnr-strip-item" role="listitem">
+          <span class="dnr-strip-num dnr-count" data-target="24" data-suffix="/7">24/7</span>
+          <span class="dnr-strip-label">Emergency Response</span>
+        </div>
+        <div class="dnr-strip-item" role="listitem">
+          <span class="dnr-strip-num dnr-count" data-target="15" data-suffix="yr">15yr</span>
+          <span class="dnr-strip-label">NYC Experience</span>
+        </div>
+        <div class="dnr-strip-item" role="listitem">
+          <span class="dnr-strip-num dnr-count" data-target="30" data-suffix="%">30%</span>
+          <span class="dnr-strip-label">Avg Energy Savings</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero card -->
+    <aside class="dnr-hero-card" aria-label="Emergency contact">
+      <div>
+        <div class="dnr-card-label">Emergency Hotline</div>
+        <a href="tel:+12125550100" class="dnr-card-phone-num">(212) 555-0100</a>
+        <div class="dnr-card-avail">
+          <span class="dnr-card-avail-dot" aria-hidden="true"></span>
+          Technicians standing by now
+        </div>
+      </div>
+      <a href="#contact" class="btn-card-request">
+        ⚡ Request Emergency Service
+      </a>
+      <div class="dnr-card-divider" aria-hidden="true"></div>
+      <div class="dnr-card-trust-items">
+        <div class="dnr-card-trust-item">
+          <div class="dnr-card-trust-icon" aria-hidden="true">✓</div>
+          <span>4-hour emergency response guarantee</span>
+        </div>
+        <div class="dnr-card-trust-item">
+          <div class="dnr-card-trust-icon" aria-hidden="true">🏆</div>
+          <span>Licensed &amp; insured in all 5 boroughs</span>
+        </div>
+        <div class="dnr-card-trust-item">
+          <div class="dnr-card-trust-icon" aria-hidden="true">📋</div>
+          <span>LL97 &amp; NYC DOB compliant</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ── Emergency Bar ── -->
+<section class="dnr-emergency-bar" aria-label="Emergency service banner">
+  <div class="dnr-emg-left">
+    <div class="dnr-emg-icon" aria-hidden="true">🚨</div>
+    <div class="dnr-emg-text">
+      <strong>HVAC Emergency? We Respond in Under 4 Hours</strong>
+      <span>All 5 boroughs · 24/7 · No overtime charges on weekends</span>
+    </div>
+  </div>
+  <div class="dnr-emg-right">
+    <a href="tel:+12125550100" class="dnr-emg-phone">(212) 555-0100</a>
+    <a href="#contact" class="dnr-emg-cta">Request Now</a>
+  </div>
+</section>
+
+<!-- ── Services ── -->
+<section class="dnr-services reveal" id="services" aria-labelledby="services-heading">
+  <div class="dnr-services-head">
+    <span class="section-label">What We Do</span>
+    <h2 class="section-title" id="services-heading">Commercial HVAC <span>Services</span></h2>
+    <p class="section-subtitle">Full-spectrum mechanical services for NYC's commercial, residential, and institutional buildings.</p>
+  </div>
+  <div class="dnr-services-grid">
+    <article class="dnr-service-card reveal" style="transition-delay:0.05s">
+      <div class="dnr-service-icon" aria-hidden="true">🌡️</div>
+      <h3>Rooftop Unit Service</h3>
+      <p>Installation, repair, and preventive maintenance for all major RTU brands. NYC rooftop specialists since 2009.</p>
+      <div class="dnr-service-tags">
+        <span class="dnr-tag">Carrier</span>
+        <span class="dnr-tag">Trane</span>
+        <span class="dnr-tag">Lennox</span>
+      </div>
+    </article>
+    <article class="dnr-service-card reveal" style="transition-delay:0.1s">
+      <div class="dnr-service-icon" aria-hidden="true">❄️</div>
+      <h3>Chiller Systems</h3>
+      <p>Centrifugal, screw, and scroll chiller installation, commissioning, and 24/7 monitoring for large commercial buildings.</p>
+      <div class="dnr-service-tags">
+        <span class="dnr-tag">Centrifugal</span>
+        <span class="dnr-tag">Screw</span>
+        <span class="dnr-tag">Scroll</span>
+      </div>
+    </article>
+    <article class="dnr-service-card reveal" style="transition-delay:0.15s">
+      <div class="dnr-service-icon" aria-hidden="true">💨</div>
+      <h3>Ventilation & IAQ</h3>
+      <p>ERV/HRV systems, duct design, air quality monitoring, and MERV-16 filtration upgrades for post-pandemic buildings.</p>
+      <div class="dnr-service-tags">
+        <span class="dnr-tag">ERV/HRV</span>
+        <span class="dnr-tag">IAQ</span>
+        <span class="dnr-tag">MERV-16</span>
+      </div>
+    </article>
+    <article class="dnr-service-card reveal" style="transition-delay:0.2s">
+      <div class="dnr-service-icon" aria-hidden="true">🖥️</div>
+      <h3>BAS Integration</h3>
+      <p>BACnet, Modbus, and LonWorks integration. Automated scheduling, fault detection, and remote monitoring dashboards.</p>
+      <div class="dnr-service-tags">
+        <span class="dnr-tag">BACnet</span>
+        <span class="dnr-tag">Modbus</span>
+        <span class="dnr-tag">Niagara</span>
+      </div>
+    </article>
+    <article class="dnr-service-card reveal" style="transition-delay:0.25s">
+      <div class="dnr-service-icon" aria-hidden="true">🔧</div>
+      <h3>Preventive Maintenance</h3>
+      <p>Quarterly and annual service agreements. Filter changes, coil cleaning, refrigerant checks, and full system inspections.</p>
+      <div class="dnr-service-tags">
+        <span class="dnr-tag">Quarterly</span>
+        <span class="dnr-tag">Annual</span>
+        <span class="dnr-tag">Emergency</span>
+      </div>
+    </article>
+    <article class="dnr-service-card reveal" style="transition-delay:0.3s">
+      <div class="dnr-service-icon" aria-hidden="true">⚡</div>
+      <h3>Emergency Service</h3>
+      <p>24/7 rapid-response team across all 5 boroughs. Guaranteed 4-hour on-site arrival. No weekend or holiday surcharges.</p>
+      <div class="dnr-service-tags">
+        <span class="dnr-tag">24/7</span>
+        <span class="dnr-tag">4-hr Response</span>
+        <span class="dnr-tag">All Boroughs</span>
+      </div>
+    </article>
+    <article class="dnr-service-card reveal" style="transition-delay:0.35s">
+      <div class="dnr-service-icon" aria-hidden="true">📊</div>
+      <h3>Energy Audits</h3>
+      <p>ASHRAE Level I–III energy audits. Identify inefficiencies, model retrofits, and qualify for Con Edison rebates.</p>
+      <div class="dnr-service-tags">
+        <span class="dnr-tag">ASHRAE</span>
+        <span class="dnr-tag">Con Ed Rebate</span>
+      </div>
+    </article>
+    <article class="dnr-service-card reveal" style="transition-delay:0.4s">
+      <div class="dnr-service-icon" aria-hidden="true">🌿</div>
+      <h3>Heat Pump Retrofits</h3>
+      <p>VRF and air-source heat pump retrofits to eliminate gas boilers and reduce LL97 carbon penalties.</p>
+      <div class="dnr-service-tags">
+        <span class="dnr-tag">VRF</span>
+        <span class="dnr-tag">Air-Source</span>
+        <span class="dnr-tag">LL97</span>
+      </div>
+    </article>
+    <article class="dnr-service-card reveal" style="transition-delay:0.45s">
+      <div class="dnr-service-icon" aria-hidden="true">🏗️</div>
+      <h3>New Construction MEP</h3>
+      <p>Design-assist mechanical scope for ground-up and gut-renovation projects. Full submittals, coordination, and commissioning.</p>
+      <div class="dnr-service-tags">
+        <span class="dnr-tag">Design-Assist</span>
+        <span class="dnr-tag">MEP Coord</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── Why Denair ── -->
+<section class="dnr-why" id="why-us" aria-labelledby="why-heading">
+  <div class="dnr-why-inner">
+    <div class="reveal-left">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title" id="why-heading">Built for <span>NYC's Toughest</span> Buildings</h2>
+      <p class="section-subtitle">From supertalls to pre-war walkups, Denair's crews know NYC mechanical systems inside out.</p>
+      <div class="dnr-why-stats">
+        <div class="dnr-why-stat">
+          <div class="dnr-why-stat-num dnr-count" data-target="500" data-suffix="+">500+</div>
+          <div class="dnr-why-stat-label">Buildings under contract</div>
+        </div>
+        <div class="dnr-why-stat">
+          <div class="dnr-why-stat-num dnr-count" data-target="98" data-suffix="%">98%</div>
+          <div class="dnr-why-stat-label">Client retention rate</div>
+        </div>
+        <div class="dnr-why-stat">
+          <div class="dnr-why-stat-num dnr-count" data-target="4" data-suffix="hr">4hr</div>
+          <div class="dnr-why-stat-label">Emergency response</div>
+        </div>
+        <div class="dnr-why-stat">
+          <div class="dnr-why-stat-num dnr-count" data-target="15" data-suffix="yr">15yr</div>
+          <div class="dnr-why-stat-label">NYC HVAC experience</div>
+        </div>
+      </div>
+    </div>
+    <div class="dnr-why-features reveal-right">
+      <div class="dnr-why-feature">
+        <div class="dnr-why-feature-icon" aria-hidden="true">🏙️</div>
+        <div class="dnr-why-feature-body">
+          <h4>NYC-Specific Expertise</h4>
+          <p>Our team is licensed under NYC DOB and understands Local Laws 26, 87, 97, and 152 — plus Con Edison tariffs and utility rebate programs.</p>
+        </div>
+      </div>
+      <div class="dnr-why-feature">
+        <div class="dnr-why-feature-icon" aria-hidden="true">📡</div>
+        <div class="dnr-why-feature-body">
+          <h4>Remote Monitoring 24/7</h4>
+          <p>IoT sensor integration and cloud dashboards let us detect failures before they happen, dispatching technicians proactively.</p>
+        </div>
+      </div>
+      <div class="dnr-why-feature">
+        <div class="dnr-why-feature-icon" aria-hidden="true">📝</div>
+        <div class="dnr-why-feature-body">
+          <h4>Full Documentation</h4>
+          <p>Every job includes as-built drawings, O&amp;M manuals, and DOB filing support — essential for LL87 energy audit compliance.</p>
+        </div>
+      </div>
+      <div class="dnr-why-feature">
+        <div class="dnr-why-feature-icon" aria-hidden="true">💰</div>
+        <div class="dnr-why-feature-body">
+          <h4>Rebate Maximization</h4>
+          <p>We handle Con Edison, NYSERDA, and federal IRA incentive applications — clients average $85,000 in captured rebates per project.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Case Studies ── -->
+<section class="dnr-cases reveal" id="cases" aria-labelledby="cases-heading">
+  <div class="dnr-cases-head">
+    <span class="section-label">Case Studies</span>
+    <h2 class="section-title" id="cases-heading">Results That <span>Speak for Themselves</span></h2>
+    <p class="section-subtitle">Real projects, real energy savings, real LL97 compliance outcomes for NYC buildings.</p>
+  </div>
+  <div class="dnr-cases-grid">
+    <article class="dnr-case-card reveal" style="transition-delay:0.05s">
+      <div class="dnr-case-img">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=70&auto=format&fit=crop" alt="Midtown office tower" loading="lazy" />
+        <span class="dnr-case-badge">Office</span>
+      </div>
+      <div class="dnr-case-body">
+        <h3>42-Story Midtown Office Tower</h3>
+        <p>Full chiller plant replacement + BAS overhaul for a 650,000 sq ft Class A tower. Completed in 9 months with zero tenant disruption.</p>
+        <div class="dnr-case-metrics">
+          <span class="dnr-case-metric">34% energy reduction</span>
+          <span class="dnr-case-metric">LL97 compliant 2030</span>
+        </div>
+      </div>
+    </article>
+    <article class="dnr-case-card reveal" style="transition-delay:0.1s">
+      <div class="dnr-case-img">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?w=600&q=70&auto=format&fit=crop" alt="Brooklyn mixed-use building" loading="lazy" />
+        <span class="dnr-case-badge">Mixed-Use</span>
+      </div>
+      <div class="dnr-case-body">
+        <h3>Brooklyn Mixed-Use Portfolio</h3>
+        <p>VRF heat pump retrofit across 8 buildings, eliminating oil-fired boilers and qualifying for $1.2M in NYSERDA incentives.</p>
+        <div class="dnr-case-metrics">
+          <span class="dnr-case-metric">$1.2M incentives</span>
+          <span class="dnr-case-metric">Zero oil combustion</span>
+        </div>
+      </div>
+    </article>
+    <article class="dnr-case-card reveal" style="transition-delay:0.15s">
+      <div class="dnr-case-img">
+        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=70&auto=format&fit=crop" alt="Hospital HVAC upgrade" loading="lazy" />
+        <span class="dnr-case-badge">Healthcare</span>
+      </div>
+      <div class="dnr-case-body">
+        <h3>Queens Hospital AHU Replacement</h3>
+        <p>Mission-critical air handling unit replacement with 100% outdoor air capability and HEPA filtration — completed during occupied operations.</p>
+        <div class="dnr-case-metrics">
+          <span class="dnr-case-metric">100% HEPA filtration</span>
+          <span class="dnr-case-metric">Zero downtime</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── Certifications ── -->
+<section class="dnr-certs reveal" aria-labelledby="certs-heading">
+  <div class="dnr-certs-inner">
+    <div class="dnr-certs-head">
+      <span class="section-label">Credentials</span>
+      <h2 class="section-title" id="certs-heading">Licensed, Certified &amp; <span>NYC-Approved</span></h2>
+    </div>
+    <div class="dnr-certs-grid">
+      <div class="dnr-cert-card">
+        <div class="dnr-cert-icon" aria-hidden="true">🏛️</div>
+        <h4>NYC DOB Licensed</h4>
+        <p>Master Fire Suppression Piping Contractor and General Contractor licenses for all five boroughs.</p>
+      </div>
+      <div class="dnr-cert-card">
+        <div class="dnr-cert-icon" aria-hidden="true">❄️</div>
+        <h4>EPA 608 Universal</h4>
+        <p>All technicians hold EPA 608 Universal certification for handling all refrigerant types safely.</p>
+      </div>
+      <div class="dnr-cert-card">
+        <div class="dnr-cert-icon" aria-hidden="true">🌱</div>
+        <h4>LEED AP Certified</h4>
+        <p>LEED Accredited Professionals on staff for green building commissioning and certification support.</p>
+      </div>
+      <div class="dnr-cert-card">
+        <div class="dnr-cert-icon" aria-hidden="true">🔒</div>
+        <h4>Fully Insured</h4>
+        <p>$5M general liability, workers' compensation, and umbrella coverage — COI on request in 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LL97 ── -->
+<section class="dnr-ll97 reveal" id="ll97" aria-labelledby="ll97-heading">
+  <div class="dnr-ll97-inner">
+    <div class="reveal-left">
+      <div class="dnr-ll97-badge">Local Law 97 • NYC Carbon Law</div>
+      <h2 class="section-title" id="ll97-heading">Avoid LL97 <span>Carbon Penalties</span></h2>
+      <p class="section-subtitle" style="margin-top:12px">Buildings over 25,000 sq ft face fines starting at $268/ton of excess CO₂. Denair's retrofit solutions ensure compliance through 2030 and beyond.</p>
+      <div class="dnr-ll97-points">
+        <div class="dnr-ll97-point">
+          <span class="dnr-ll97-point-icon" aria-hidden="true">✓</span>
+          <span>Free LL97 carbon exposure assessment for your building</span>
+        </div>
+        <div class="dnr-ll97-point">
+          <span class="dnr-ll97-point-icon" aria-hidden="true">✓</span>
+          <span>Electrification roadmap and VRF heat pump design</span>
+        </div>
+        <div class="dnr-ll97-point">
+          <span class="dnr-ll97-point-icon" aria-hidden="true">✓</span>
+          <span>NYSERDA and Con Edison rebate application support</span>
+        </div>
+        <div class="dnr-ll97-point">
+          <span class="dnr-ll97-point-icon" aria-hidden="true">✓</span>
+          <span>LL87 energy audit coordination &amp; DOB filing</span>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary" style="margin-top:28px">Get My LL97 Assessment →</a>
+    </div>
+    <div class="dnr-ll97-visual reveal-right">
+      <div class="dnr-card-label" style="margin-bottom:4px">Your Building's Carbon Trajectory</div>
+      <div>
+        <div class="dnr-ll97-meter-label"><span>Current Emissions</span><span>Baseline</span></div>
+        <div class="dnr-ll97-meter"><div class="dnr-ll97-meter-fill" style="width:88%; background: linear-gradient(90deg,#e63946,#f4a261);"></div></div>
+      </div>
+      <div>
+        <div class="dnr-ll97-meter-label"><span>2025 LL97 Limit</span><span>−40%</span></div>
+        <div class="dnr-ll97-meter"><div class="dnr-ll97-meter-fill" style="width:60%;"></div></div>
+      </div>
+      <div>
+        <div class="dnr-ll97-meter-label"><span>After Denair Retrofit</span><span>✓ Compliant</span></div>
+        <div class="dnr-ll97-meter"><div class="dnr-ll97-meter-fill" style="width:38%; background: linear-gradient(90deg,var(--teal-dark),#22c55e);"></div></div>
+      </div>
+      <p style="font-size:0.78rem; color: var(--gray-400); margin-top:8px">Illustrative. Results vary by building type and usage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Boroughs ── -->
+<section class="dnr-boroughs reveal" id="boroughs" aria-labelledby="boroughs-heading">
+  <div class="dnr-boroughs-inner">
+    <div class="dnr-boroughs-head">
+      <span class="section-label">Coverage Area</span>
+      <h2 class="section-title" id="boroughs-heading">Serving All <span>5 Boroughs</span></h2>
+      <p class="section-subtitle" style="margin: 10px auto 0; text-align:center">One call, one crew — anywhere in New York City. No trip charges between boroughs.</p>
+    </div>
+    <div class="dnr-boroughs-grid">
+      <div class="dnr-borough-card">
+        <div class="dnr-borough-icon" aria-hidden="true">🏙️</div>
+        <h4>Manhattan</h4>
+        <p>Midtown, Downtown, UWS/UES, Harlem</p>
+      </div>
+      <div class="dnr-borough-card">
+        <div class="dnr-borough-icon" aria-hidden="true">🌉</div>
+        <h4>Brooklyn</h4>
+        <p>DUMBO, Williamsburg, Park Slope, Flatbush</p>
+      </div>
+      <div class="dnr-borough-card">
+        <div class="dnr-borough-icon" aria-hidden="true">✈️</div>
+        <h4>Queens</h4>
+        <p>LIC, Flushing, Astoria, Jamaica</p>
+      </div>
+      <div class="dnr-borough-card">
+        <div class="dnr-borough-icon" aria-hidden="true">🌳</div>
+        <h4>The Bronx</h4>
+        <p>Mott Haven, Fordham, Riverdale</p>
+      </div>
+      <div class="dnr-borough-card">
+        <div class="dnr-borough-icon" aria-hidden="true">🏘️</div>
+        <h4>Staten Island</h4>
+        <p>St. George, New Dorp, Tottenville</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Who We Serve ── -->
+<section class="dnr-serve" id="serve" aria-labelledby="serve-heading">
+  <div class="dnr-serve-inner">
+    <div class="dnr-serve-image" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=70&auto=format&fit=crop" alt="Commercial building mechanical room" loading="lazy" />
+    </div>
+    <div class="reveal-right">
+      <span class="section-label">Who We Serve</span>
+      <h2 class="section-title" id="serve-heading">Industries We <span>Specialize In</span></h2>
+      <p class="section-subtitle">From office towers to hospitals, our crews are trained for every building type NYC has to offer.</p>
+      <div class="dnr-serve-list">
+        <div class="dnr-serve-item">
+          <span class="dnr-serve-item-icon" aria-hidden="true">🏢</span> Class A &amp; B Office Buildings
+        </div>
+        <div class="dnr-serve-item">
+          <span class="dnr-serve-item-icon" aria-hidden="true">🏥</span> Hospitals &amp; Medical Facilities
+        </div>
+        <div class="dnr-serve-item">
+          <span class="dnr-serve-item-icon" aria-hidden="true">🏫</span> Universities &amp; Schools
+        </div>
+        <div class="dnr-serve-item">
+          <span class="dnr-serve-item-icon" aria-hidden="true">🏨</span> Hotels &amp; Hospitality
+        </div>
+        <div class="dnr-serve-item">
+          <span class="dnr-serve-item-icon" aria-hidden="true">🏬</span> Retail &amp; Mixed-Use
+        </div>
+        <div class="dnr-serve-item">
+          <span class="dnr-serve-item-icon" aria-hidden="true">🏭</span> Industrial &amp; Warehouse
+        </div>
+        <div class="dnr-serve-item">
+          <span class="dnr-serve-item-icon" aria-hidden="true">🏛️</span> Government &amp; Municipal
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Logos ── -->
+<section class="dnr-logos" aria-label="Our clients">
+  <div class="dnr-logos-label">Trusted by NYC's leading property owners &amp; managers</div>
+  <div class="dnr-logos-track-wrap">
+    <div class="dnr-logos-track" aria-hidden="true">
+      <!-- Duplicated for seamless loop -->
+      <div class="dnr-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/2560px-Amazon_logo.svg.png" alt="Amazon" loading="lazy" /></div>
+      <div class="dnr-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/2560px-Google_2015_logo.svg.png" alt="Google" loading="lazy" /></div>
+      <div class="dnr-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/2560px-IBM_logo.svg.png" alt="IBM" loading="lazy" /></div>
+      <div class="dnr-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Marriott_International.svg/2560px-Marriott_International.svg.png" alt="Marriott" loading="lazy" /></div>
+      <div class="dnr-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/NYU_Logo.svg/2560px-NYU_Logo.svg.png" alt="NYU" loading="lazy" /></div>
+      <div class="dnr-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/2560px-Amazon_logo.svg.png" alt="" loading="lazy" /></div>
+      <div class="dnr-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/2560px-Google_2015_logo.svg.png" alt="" loading="lazy" /></div>
+      <div class="dnr-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/2560px-IBM_logo.svg.png" alt="" loading="lazy" /></div>
+      <div class="dnr-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Marriott_International.svg/2560px-Marriott_International.svg.png" alt="" loading="lazy" /></div>
+      <div class="dnr-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/NYU_Logo.svg/2560px-NYU_Logo.svg.png" alt="" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ── -->
+<section class="dnr-contact reveal" id="contact" aria-labelledby="contact-heading">
+  <div class="dnr-contact-inner">
+    <div class="dnr-contact-info">
+      <div>
+        <span class="section-label">Get in Touch</span>
+        <h2 class="section-title" id="contact-heading">Request Service or <span>a Free Quote</span></h2>
+        <p class="section-subtitle">Our team responds within 2 business hours. Emergency calls answered in under 60 seconds.</p>
+      </div>
+      <div class="dnr-contact-detail">
+        <div class="dnr-contact-detail-icon" aria-hidden="true">📞</div>
+        <div class="dnr-contact-detail-body">
+          <strong>Emergency Line</strong>
+          <span><a href="tel:+12125550100">(212) 555-0100</a></span>
+        </div>
+      </div>
+      <div class="dnr-contact-detail">
+        <div class="dnr-contact-detail-icon" aria-hidden="true">✉️</div>
+        <div class="dnr-contact-detail-body">
+          <strong>Email</strong>
+          <span><a href="mailto:service@denairhvac.com">service@denairhvac.com</a></span>
+        </div>
+      </div>
+      <div class="dnr-contact-detail">
+        <div class="dnr-contact-detail-icon" aria-hidden="true">📍</div>
+        <div class="dnr-contact-detail-body">
+          <strong>Service Area</strong>
+          <span>All 5 NYC Boroughs</span>
+        </div>
+      </div>
+      <div class="dnr-contact-detail">
+        <div class="dnr-contact-detail-icon" aria-hidden="true">🕐</div>
+        <div class="dnr-contact-detail-body">
+          <strong>Hours</strong>
+          <span>24/7 Emergency · Mon–Fri 7am–6pm Office</span>
+        </div>
+      </div>
+    </div>
+    <div class="dnr-contact-form-wrap reveal-right">
+      <h3>Tell Us About Your Project</h3>
+      <!-- Kommo/AmoCRM embedded form placeholder -->
+      <div id="kommo-form" style="min-height: 420px; display:flex; align-items:center; justify-content:center; color: var(--gray-400); font-size:0.9rem;">
+        [Kommo CRM form embed]
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Reviews ── -->
+<section class="dnr-reviews reveal" id="reviews" aria-labelledby="reviews-heading">
+  <div class="dnr-reviews-head">
+    <span class="section-label">Client Reviews</span>
+    <h2 class="section-title" id="reviews-heading">What NYC Buildings <span>Say About Us</span></h2>
+  </div>
+  <div class="dnr-reviews-grid">
+    <article class="dnr-review-card reveal" style="transition-delay:0.05s">
+      <div class="dnr-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <p class="dnr-review-text">"Denair replaced our entire chiller plant in under six months with zero disruption to our 800+ tenants. Their LL97 roadmap saved us an estimated $420,000 in future penalties."</p>
+      <div class="dnr-review-author">
+        <div class="dnr-review-avatar" aria-hidden="true">MR</div>
+        <div>
+          <div class="dnr-review-author-name">Michael R.</div>
+          <div class="dnr-review-author-title">VP Facilities, Class A Midtown Tower</div>
+        </div>
+      </div>
+    </article>
+    <article class="dnr-review-card reveal" style="transition-delay:0.1s">
+      <div class="dnr-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <p class="dnr-review-text">"We had a catastrophic chiller failure on the hottest day of the year. Denair had a crew on-site in 3 hours and our system back online the same day. Unmatched emergency response."</p>
+      <div class="dnr-review-author">
+        <div class="dnr-review-avatar" aria-hidden="true">SL</div>
+        <div>
+          <div class="dnr-review-author-name">Sandra L.</div>
+          <div class="dnr-review-author-title">Property Manager, Brooklyn Portfolio</div>
+        </div>
+      </div>
+    </article>
+    <article class="dnr-review-card reveal" style="transition-delay:0.15s">
+      <div class="dnr-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <p class="dnr-review-text">"Their BAS integration work transformed how we manage our 12-building portfolio. Real-time dashboards, automated fault alerts — we've cut reactive maintenance calls by 60%."</p>
+      <div class="dnr-review-author">
+        <div class="dnr-review-avatar" aria-hidden="true">DK</div>
+        <div>
+          <div class="dnr-review-author-name">David K.</div>
+          <div class="dnr-review-author-title">Director of Engineering, REIT</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="dnr-faq" aria-labelledby="faq-heading">
+  <div class="dnr-faq-inner">
+    <div class="dnr-faq-head reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title" id="faq-heading">Common <span>Questions</span></h2>
+    </div>
+    <div class="dnr-faq-list" role="list">
+      <div class="dnr-faq-item reveal" role="listitem">
+        <button class="dnr-faq-q" aria-expanded="false" aria-controls="faq-a1">
+          What is your emergency response time?
+          <span class="dnr-faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dnr-faq-a" id="faq-a1" role="region">
+          We guarantee on-site arrival within 4 hours for all NYC boroughs, 24 hours a day, 7 days a week — including holidays. There are no overtime surcharges on evenings, weekends, or holidays.
+        </div>
+      </div>
+      <div class="dnr-faq-item reveal" style="transition-delay:0.05s" role="listitem">
+        <button class="dnr-faq-q" aria-expanded="false" aria-controls="faq-a2">
+          Do you handle LL97 filings and documentation?
+          <span class="dnr-faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dnr-faq-a" id="faq-a2" role="region">
+          Yes. We provide full LL97 carbon exposure assessments, design the retrofit scope, coordinate with your energy consultant, and assist with NYC DOB filing. We also handle LL87 energy audit support.
+        </div>
+      </div>
+      <div class="dnr-faq-item reveal" style="transition-delay:0.1s" role="listitem">
+        <button class="dnr-faq-q" aria-expanded="false" aria-controls="faq-a3">
+          What size buildings do you service?
+          <span class="dnr-faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dnr-faq-a" id="faq-a3" role="region">
+          We service buildings from 5,000 sq ft to over 1,000,000 sq ft. Our largest projects include supertall commercial towers in Midtown and large hospital campuses in Brooklyn and Queens.
+        </div>
+      </div>
+      <div class="dnr-faq-item reveal" style="transition-delay:0.15s" role="listitem">
+        <button class="dnr-faq-q" aria-expanded="false" aria-controls="faq-a4">
+          Can you help capture Con Edison and NYSERDA rebates?
+          <span class="dnr-faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dnr-faq-a" id="faq-a4" role="region">
+          Absolutely. We have a dedicated incentive team that handles ConEd, NYSERDA, and federal IRA rebate applications end-to-end. Our clients average $85,000 in captured rebates per project.
+        </div>
+      </div>
+      <div class="dnr-faq-item reveal" style="transition-delay:0.2s" role="listitem">
+        <button class="dnr-faq-q" aria-expanded="false" aria-controls="faq-a5">
+          Are your technicians licensed in NYC?
+          <span class="dnr-faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="dnr-faq-a" id="faq-a5" role="region">
+          All of our field technicians hold EPA 608 Universal certification. Our project managers and engineers are licensed by NYC DOB, and we maintain $5M general liability and workers' compensation insurance.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Bottom CTA ── -->
+<section class="dnr-bottom-cta reveal" aria-labelledby="bottom-cta-heading">
+  <div class="dnr-bottom-cta-inner">
+    <h2 id="bottom-cta-heading">Ready to Cut Costs &amp; <span>Stay Compliant?</span></h2>
+    <p>Get a free LL97 carbon assessment and service quote. Our team responds within 2 business hours.</p>
+    <div class="dnr-bottom-cta-actions">
+      <a href="#contact" class="btn-primary">⚡ Get a Free Assessment</a>
+      <a href="tel:+12125550100" class="btn-secondary">☎ Call (212) 555-0100</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ── Footer ── -->
+<footer class="dnr-footer" role="contentinfo">
+  <span class="dnr-footer-copy">© 2026 Denair HVAC LLC. All rights reserved. NYC DOB Licensed.</span>
+  <ul class="dnr-footer-links">
+    <li><a href="#">Privacy Policy</a></li>
+    <li><a href="#">Terms of Service</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<!-- ── Mobile Sticky CTA ── -->
+<a href="tel:+12125550100" class="dnr-mobile-sticky" aria-label="Call for emergency HVAC service">
+  🚨 Emergency: (212) 555-0100
+</a>
+
+<script>
+  /* ── Counter animation ── */
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1600;
+    const start = performance.now();
+    function step(now) {
+      const elapsed = Math.min(now - start, duration);
+      const progress = elapsed / duration;
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(ease * target);
+      el.textContent = value + suffix;
+      if (elapsed < duration) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ── Scroll reveal + counter trigger ── */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const counters  = document.querySelectorAll('.dnr-count');
+  const triggered = new WeakSet();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !triggered.has(entry.target)) {
+        triggered.add(entry.target);
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  revealEls.forEach(el => observer.observe(el));
+  counters.forEach(el => counterObserver.observe(el));
+
+  /* ── FAQ accordion ── */
+  document.querySelectorAll('.dnr-faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      const answerId = btn.getAttribute('aria-controls');
+      const answer = document.getElementById(answerId);
+
+      /* Close all */
+      document.querySelectorAll('.dnr-faq-q').forEach(b => {
+        b.setAttribute('aria-expanded', 'false');
+        const a = document.getElementById(b.getAttribute('aria-controls'));
+        if (a) a.classList.remove('open');
+      });
+
+      /* Toggle this one */
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        if (answer) answer.classList.add('open');
+      }
+    });
+  });
+
+  /* ── Smooth scroll for anchor links ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ── Nav background on scroll ── */
+  const nav = document.querySelector('.dnr-nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(10,22,40,0.97)'
+      : 'rgba(10,22,40,0.88)';
+  }, { passive: true });
+</script>
+</body>
+</html>
